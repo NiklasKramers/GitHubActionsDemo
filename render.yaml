@@ -1,10 +1,6 @@
 services:
   - type: web
     name: github-actions-demo
-    env: java
+    runtime: docker
     plan: free
-    buildCommand: chmod +x ./gradlew && ./gradlew clean build
-    startCommand: java -jar build/libs/*.jar
-    envVars:
-      - key: JAVA_VERSION
-        value: 17
+    dockerfilePath: ./Dockerfile
